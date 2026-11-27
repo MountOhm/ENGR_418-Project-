@@ -25,36 +25,54 @@ flowchart TD
     classDef data fill:#e1f5fe,stroke:#039be5,stroke-width:2px,color:#01579b;
     classDef process fill:#f3e5f5,stroke:#8e24aa,stroke-width:2px,color:#4a148c;
     classDef model fill:#e8f5e9,stroke:#43a047,stroke-width:2px,color:#1b5e20;
-    classDef evaluation fill:#fff3e0,stroke:#fb8c00,stroke-width:2px,color:#e65100;
+    classDef ensemble fill:#fff3e0,stroke:#fb8c00,stroke-width:3px,color:#e65100;
 
-    subgraph Data_Setup["Part 0: Data Ingestion & Understanding"]
-        A["Raw Housing Data<br>(Train/Test from GitHub)"] --> B["Profile Columns<br>(Data Types: int64, float64, object)"]
-        B --> C["Target Value Profiling<br>(SalePrice Distribution Plot)"]
-    end
-    
-    subgraph Pre_Processing["Part 1: Preprocessing & Exploratory Analysis"]
-        D["Identify Missing Values<br>(High-Missing KDE Densities)"] --> E["Statistical Correlation Analysis"]
-        E --> E1["Pearson Correlation (r)<br>(Numeric Features vs SalePrice)"]
-        E --> E2["One-Way ANOVA (F-Statistic)<br>(Categorical Features vs SalePrice)"]
-        E1 --> F["Synthesize Redundant Pairs<br>(e.g. AvgRoomSize, GarageCapacityScore)"]
+    subgraph Ingestion["Part 0: Data Ingestion & Splitting"]
+        A["Ames Housing Dataset<br>(Unified from GitHub)"] --> B["Profile Columns<br>(Numeric & Categorical)"]
+        B --> C["Data Splitting<br>(70% Train, 15% Val, 15% Test)"]
     end
 
-    subgraph Baselines_Models["Part 2: Baseline Modeling & Validation Pipeline"]
-        G1["Ultra-Basic Baseline V0<br>(Only Raw Numeric + Imputation)"] --> H["Cross-Validation Pipeline<br>(5-Fold CV)"]
-        G2["Advanced Preprocessor Pipeline<br>(ColumnTransformer: Impute + Scale + OneHot)"] --> H
-        H --> I["Linear Regression Training"]
+    subgraph Exploratory["Part 1: Preprocessing & Exploratory Analysis"]
+        C --> D["Explore Missing Values<br>(KDE Density Plots)"]
+        C --> E["Feature Correlation Analysis"]
+        E --> E1["Pearson Correlation (r)<br>(Numeric Features vs Price)"]
+        E --> E2["One-Way ANOVA (F-Statistic)<br>(Categorical Features vs Price)"]
     end
 
-    subgraph Sandbox_Environment["Part 3: Model Interaction & Interface"]
-        I --> J["Interactive Real-Time Sandbox<br>(ipywidgets sliders)"]
-        J --> K["End-User Property Price Prediction"]
+    subgraph Experimental_Models["Part 1 to Part 4: Experimental Model Sandbox"]
+        %% Numeric Linear Baseline Tracks
+        E1 --> V0["Model V0 Baseline<br>(All Raw Numeric Features)"]
+        E1 --> V1["Model V1 Baseline<br>(13 High-Correlation Numeric Features)"]
+        E1 --> V1_1_1["Model V1.1.1 Baseline<br>(Top 6 Numeric Features)"]
+
+        %% Categorical Baseline Track
+        E2 --> V1_2["Model V1.2 Baseline<br>(Top 5 ANOVA Categorical Features)"]
+
+        %% Cleaned Linear Modeling Tracks
+        D --> V2_1_Hybrid["Model V2.1 Hybrid Linear<br>(All Numeric + Categorical, Drop High-Missing)"]
+        E1 --> V2_2["Model V2.2 Cleaned Numeric<br>(Multicollinerarity Removal)"]
+
+        %% Advanced Dimension Reduction Track
+        E1 --> V3["Model V3 PCA Regression<br>(26 Components: 95% Var)"]
+
+        %% Non-Linear Modeling Track
+        E1 --> V4["Model V4 Random Forest<br>(All Raw Numeric Features)"]
+    end
+
+    subgraph Blended_Ensemble["Part 5: Combined Recommendation"]
+        V4 -->|"80% Strength"| V5[["Model V5 (Weighted Blender)<br>(Ensembled Prediction Engine)"]]
+        V2_1_Hybrid -->|"20% Strength"| V5
+    end
+
+    subgraph Application["Part X: Interactive Dashboard"]
+        V5 --> J["Real-Time Sandbox<br>(ipywidgets sliders)"]
     end
 
     %% Apply Styles
     class A,B,C data;
-    class D,E,E1,E2,F process;
-    class G1,G2,H,I model;
-    class J,K evaluation;
+    class D,E,E1,E2 process;
+    class V0,V1,V1_1_1,V1_2,V2_1_Hybrid,V2_2,V3,V4 model;
+    class V5,J ensemble;
 ```
 
 ## ▶️ Running Instructions
