@@ -76,7 +76,10 @@ flowchart TD
 ```
 
 ## ▶️ Running Instructions
-Info to be added 
+- **Step 0 (Optional):** Downloading the Dataset 
+- **Step 1:** Download the Google Colab Model File
+- **Step 2:** Run all the required steps
+- **Step 3:** Play around with the interactive price predictor
 
 ## 📝 Summary of Results and Reflection
 Summaries to be added 
