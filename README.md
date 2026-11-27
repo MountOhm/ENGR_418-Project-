@@ -5,9 +5,9 @@ An end-to-end machine learning pipeline for residential property valuation, mode
 ---
 
 ## 👥 Team Members & Responsibilities
-- **Denis Rotaru - Team Lead**: End-to-end Python pipeline development, data cleaning, feature engineering, and model training architecture.
+- **Denis Rotaru - Team Lead**: End-to-end Python pipeline development, data cleaning, feature engineering, model training architecture, maintenance of the GitHub repository, and using technical background to guide project deliverables. 
 - **Michael Janzen - Technical Reporting**: Exploratory Data Analysis (EDA), target distribution profiling, and report documentation.
-- **Geyser Amani - Course Theory Validator**: Presentation deck assembly, performance metric logging, and GitHub repository maintenance.
+- **Geyser Amani - Course Theory Validator**: Ensuring alignment with course theory and highlighting key concepts to implement in the project.
 
 ---
 
