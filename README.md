@@ -1,6 +1,6 @@
 # ENGR 418 Final Project: Advanced Housing Price Prediction Pipeline
 
-An end-to-end machine learning pipeline engineered for the City of Kelowna / Residential Valuation, utilizing rigorous data preprocessing, informative missingness analysis, and regression modeling built on an 80-column feature set.
+An end-to-end machine learning pipeline for residential property valuation, modeled after the classic 80-feature Ames Housing dataset. This project demonstrates rigorous data preprocessing, informative missingness analysis, feature engineering, and regression modeling to predict home sale prices accurately.
 
 ---
 
@@ -58,8 +58,8 @@ flowchart TD
 ```
 
 ## ▶️ Running Instructions
-- **Denis Rotaru**: End-to-end Python pipeline development, data cleaning, feature engineering, and model training architecture.
+Info to be added 
 
 ## 📝 Summary of Results and Reflection
-- **Denis Rotaru**: End-to-end Python pipeline development, data cleaning, feature engineering, and model training architecture.
+Summaries to be added 
 
