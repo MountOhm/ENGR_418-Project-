@@ -6,15 +6,15 @@ An end-to-end machine learning pipeline for residential property valuation, mode
 
 ## 👥 Team Members & Responsibilities
 - **Denis Rotaru - Team Lead**: End-to-end Python pipeline development, data cleaning, feature engineering, model training architecture, maintenance of the GitHub repository, and using technical background to guide project deliverables. 
-- **Michael Janzen - Technical Reporting**: Exploratory Data Analysis (EDA), target distribution profiling, and report documentation.
+- **Michael Janzen - Technical Reporting**: Professional academic documentation and reporting of full design process and key findings. 
 - **Geyser Amani - Course Theory Validator**: Ensuring alignment with course theory and highlighting key concepts to implement in the project.
 
 ---
 
 ## 🎯 Project Goals & Scope
-- **Objective:** Move beyond basic tabular models by implementing a production-grade machine learning workflow for real estate valuation.
-- **Key Challenges Addressed:** Handling high-dimensional data (80 columns), analyzing informative missingness rather than blindly dropping sparse features, and mitigating multicollinearity.
-- **Deliverables:** A fully reproducible Google Colab notebook workflow, an automated preprocessing pipeline (`ColumnTransformer`), and an interactive model testing sandbox.
+- **Objective:** Build a housing price prediction model by taking a machine learning engineering path of data preparation, analysis and model training/validation. 
+- **Key Challenges Addressed:** Handling high-dimensional data (80 columns), analyzing informative missingness in data, and mitigating multicollinearity, and ultimately testing various models to come 
+- **Deliverables:** A complete machine learning model to predict housing prices. Complete with engineering analysis and decision making documentation to improve and develop final model. 
 
 ---
 
