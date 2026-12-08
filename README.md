@@ -97,3 +97,28 @@ flowchart TD
 
 *Note: The locked-in Model V5 Blender was evaluated once on the completely unseen holdout **Test Set**, achieving an unbiased **Test $R^2$ of `0.9290`** and a **Test RMSE of `$20,261.61`**.*
 
+## Key Findings & Engineering Takeaways
+
+### 1. Combining Numeric and Categorical Data Made the Biggest Difference
+Early on, we saw that relying on only one type of feature created clear limits:
+- **Numeric-only (Model V0, Val $R^2 = 0.7638$):** Captured house size and age, but missed important context like neighborhood, exterior material, and overall finish quality.
+- **Categorical-only (Model V1.2, Val $R^2 = 0.6214$):** Captured location and property style, but had no way to scale prices based on actual square footage or room counts.
+- **What we learned:** Combining both into our **Model V2.1 Hybrid** pipeline bumped validation $R^2$ up to **`0.7997`**—our biggest jump across all linear models. You really need both physical measurements and descriptive categories to price a house well.
+
+### 2. Missing Data Isn't Always Useless Noise
+Normally, it's tempting to just drop columns that are mostly empty (like anything over 40% missing). However, plotting the distributions showed that missing values often carry real meaning in housing data:
+- Features like `Pool QC` (99.5% missing), `Fence` (80.4% missing), and `Fireplace Qu` (48.5% missing) aren't just random gaps—they usually mean the house simply doesn't have that feature.
+- Houses that *do* have them sit in noticeably higher price ranges.
+- **What we learned:** Dropping these columns would have thrown away useful pricing clues. Filling missing categories with a `"missing"` label and numeric gaps with the median let the model use that presence/absence signal instead of losing it.
+
+### 3. Fixing Collinearity Helped, but Non-Linear Models Handled the Data Better
+Linear regression struggles when two features tell the same story—like `Garage Cars` and `Garage Area` ($r = 0.89$) or `Gr Liv Area` and `TotRms AbvGrd` ($r = 0.81$):
+- **Dropping redundant features (Model V2.2):** Cleaned up unstable weights and nudged validation $R^2$ slightly up from `0.7638` to `0.7653`.
+- **PCA (Model V3):** Removed correlation using 26 principal components (95% variance), though validation $R^2$ dipped slightly to `0.7502`.
+- **Switching to Random Forest (Model V4):** Moving away from straight-line assumptions jumped validation $R^2$ to **`0.8679`**. Housing prices don't scale completely linearly—especially for features like `Overall Qual`, where top-tier homes jump sharply in price—and tree-based splits picked up those curves naturally.
+
+### 4. Blending Our Top Models Gave the Best Overall Result
+Our best setup, **Model V5 (Blender)**, reached a validation $R^2$ of **`0.8751`** (`$27,367.77` RMSE) by combining **80% Random Forest** and **20% Hybrid Linear Regression**:
+- **Why it worked:** Random Forest is great at capturing complex non-linear patterns, while Linear Regression makes smoother, steadier baseline predictions.
+- **What we learned:** Mixing the two helped balance out small swings in the Random Forest predictions, giving us lower validation error than either model achieved on its own.
+
