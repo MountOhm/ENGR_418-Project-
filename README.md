@@ -82,5 +82,18 @@ flowchart TD
 - **Step 3:** Play around with the interactive price predictor
 
 ## 📝 Summary of Results and Reflection
-Summaries to be added 
+
+| Model Version | Model Type | Features Used | Train $R^2$ | Val $R^2$ | Train RMSE | Val RMSE | Key Takeaway / Performance Drivers |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
+| **Model V0** | Linear Regression | All Raw Numeric Features | `0.8353` | `0.7638` | `$32,945.53` | `$37,638.75` | Establishes the initial baseline. Suffers from collinearity and lacks any categorical insights. |
+| **Model V1** | Linear Regression | 13 High-Correlation Numeric ($|r| \ge 0.40$) | `0.8112` | `0.7315` | `$35,272.16` | `$40,130.34` | Dropping moderate/low correlation features starved the model of signal, leading to poorer performance. |
+| **Model V1.1.1** | Linear Regression | Top 6 Numeric Features ($|r| \ge 0.60$) | `0.7888` | `0.7050` | `$37,303.42` | `$42,058.34` | Narrowing the feature set further degraded performance; high individual correlation alone is insufficient. |
+| **Model V1.2** | Linear Regression | Top 5 Categorical (ANOVA Selected) | `0.6817` | `0.6214` | `$45,794.70` | `$47,648.66` | Categorical-only baseline. Shows that categorical features are highly descriptive but cannot fully model price alone. |
+| **Model V2.1 Hybrid** | Linear Regression | All Numeric + Categorical (Excl. `Alley`/`MiscFeature`) | `0.9362` | `0.7997` | `$20,496.72` | `$34,654.85` | **Best Linear Model.** Simultaneously using both types while selectively retaining informative high-missing features yields a massive gain. |
+| **Model V2.2** | Linear Regression | Cleaned Numeric (Dropped redundant pairs) | `0.8343` | `0.7653` | `$33,046.68` | `$37,513.91` | Dropped `Garage Area`, `TotRms AbvGrd`, `1st Flr SF`. Stabilized model coefficients and slightly improved validation $R^2$ over V0. |
+| **Model V3** | Linear Regression | 26 Principal Components (PCA 95%) | `0.8200` | `0.7502` | `$34,439.01` | `$38,708.26` | Orthogonal projection successfully eliminated multicollinearity, but validation score is slightly lower than V2.2. |
+| **Model V4** | Random Forest | All Raw Numeric Features | `0.9838` | `0.8679` | `$10,329.87` | `$28,143.32` | Tree ensembles capture non-linear trends (e.g., exponential quality curves) beautifully. |
+| **Model V5 (Blender)** | Weighted Ensemble | 80% Random Forest + 20% Hybrid Linear | *N/A* | **`0.8751`** | *N/A* | **`$27,367.77`** | **Top Overall Performer.** Successfully minimizes variance by blending powerful non-linear predictions with linear baseline stability. |
+
+*Note: The locked-in Model V5 Blender was evaluated once on the completely unseen holdout **Test Set**, achieving an unbiased **Test $R^2$ of `0.9290`** and a **Test RMSE of `$20,261.61`**.*
 
