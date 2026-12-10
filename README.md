@@ -2,6 +2,8 @@
 
 An end-to-end machine learning pipeline for residential property valuation, modeled after the classic 80-feature Ames Housing dataset. This project demonstrates rigorous data preprocessing, informative missingness analysis, feature engineering, and regression modeling to predict home sale prices accurately.
 
+[![Machine Learning Hosuing Price Prediction Model Video ](https://youtube.com)]([https://www.youtube.com/watch?v=VIDEO_ID](https://youtu.be/iv_vQ6FVdHg))
+
 ---
 
 ## 👥 Team Members & Responsibilities
