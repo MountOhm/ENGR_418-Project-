@@ -138,7 +138,7 @@ Most existing automated valuation models (AVMs) on major real estate websites ac
 
 ### Future Improvements: Fixed Baseline + Custom User Weights
 A practical next step for this project would be turning the model into an interactive pricing tool with a two-tier weighting system:
-- **Locked Structural Baselines:** Keep core physical drivers, such as square footage, overall build quality, and structural condition—anchored to proven, data-backed weights (with full disclosure to the user) so estimates remain grounded in real market behavior.
+- **Locked Structural Baselines:** Keep core physical drivers, such as square footage, overall build quality, and structural condition, locked down to proven, data-backed weights (with full disclosure to the user) so estimates remain grounded in real market behavior.
 - **User-Controlled Preference Sliders:** Expose secondary amenity weights (such as garage capacity, basement finish, deck/porch space, or specific neighborhood factors) as adjustable sliders or input variables.
 
 This setup would allow buyers and homeowners to view both an **objective market estimate** and a **personalized valuation** tailored to what they actually value in a home.
