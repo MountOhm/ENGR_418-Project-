@@ -2,7 +2,7 @@
 
 <img width="1920" height="1218" alt="image" src="https://github.com/user-attachments/assets/2ba09212-3404-41bf-a3a2-06ac57fd0286" />
 Image source: https://cre.org/real-estate-issues/a-brief-review-of-house-price-forecasting-methods/
-
+---
 An end-to-end machine learning pipeline for residential property valuation, modeled after the classic 80-feature Ames Housing dataset. This project demonstrates rigorous data preprocessing, informative missingness analysis, feature engineering, and regression modeling to predict home sale prices accurately.
 
 [![Machine Learning Hosuing Price Prediction Model Video ](https://youtube.com)]([https://www.youtube.com/watch?v=VIDEO_ID](https://youtu.be/iv_vQ6FVdHg))
