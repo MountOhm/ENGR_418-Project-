@@ -130,7 +130,7 @@ Normally, it's tempting to just drop columns that are mostly empty (like anythin
 Linear regression struggles when two features tell the same story, like `Garage Cars` and `Garage Area` ($r = 0.89$) or `Gr Liv Area` and `TotRms AbvGrd` ($r = 0.81$):
 - **Dropping redundant features (Model V2.2):** Cleaned up unstable weights and nudged validation $R^2$ slightly up from `0.7638` to `0.7653`.
 - **PCA (Model V3):** Removed correlation using 26 principal components (95% variance), though validation $R^2$ dipped slightly to `0.7502`.
-- **Switching to Random Forest (Model V4):** Moving away from straight-line assumptions jumped validation $R^2$ to **`0.8679`**. Housing prices don't scale completely linearly, especially for features like `Overall Qual`, where top-tier homes jump sharply in price—and tree-based splits picked up those curves naturally.
+- **Switching to Random Forest (Model V4):** Moving away from straight-line assumptions jumped validation $R^2$ to **`0.8679`**. Housing prices don't scale completely linearly, especially for features like `Overall Qual`, where top-tier homes jump sharply in price and tree-based splits picked up those curves naturally.
 
 ### 4. Blending Our Top Models Gave the Best Overall Result
 Our best setup, **Model V5 (Blender)**, reached a validation $R^2$ of **`0.8751`** (`$27,367.77` RMSE) by combining **80% Random Forest** and **20% Hybrid Linear Regression**:
