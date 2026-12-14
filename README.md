@@ -131,3 +131,15 @@ Our best setup, **Model V5 (Blender)**, reached a validation $R^2$ of **`0.8751`
 - **Why it worked:** Random Forest is great at capturing complex non-linear patterns, while Linear Regression makes smoother, steadier baseline predictions.
 - **What we learned:** Mixing the two helped balance out small swings in the Random Forest predictions, giving us lower validation error than either model achieved on its own.
 
+## Potential Implementations & Future Work
+
+### Related Work & Why Transparency Matters
+Most existing automated valuation models (AVMs) on major real estate websites act as black boxes—they bundle neighborhood trends, listing history, and hidden proprietary adjustments together, often weighing features a buyer or seller might not actually care about. In contrast, our pipeline keeps every preprocessing step, feature weight, and model assumption completely transparent while still capturing the complex, non-linear relationships in housing data through our Random Forest and linear blend.
+
+### Future Improvements: Fixed Baseline + Custom User Weights
+A practical next step for this project would be turning the model into an interactive pricing tool with a two-tier weighting system:
+- **Locked Structural Baselines:** Keep core physical drivers, such as square footage, overall build quality, and structural condition—anchored to proven, data-backed weights (with full disclosure to the user) so estimates remain grounded in real market behavior.
+- **User-Controlled Preference Sliders:** Expose secondary amenity weights (such as garage capacity, basement finish, deck/porch space, or specific neighborhood factors) as adjustable sliders or input variables.
+
+This setup would allow buyers and homeowners to view both an **objective market estimate** and a **personalized valuation** tailored to what they actually value in a home.
+
