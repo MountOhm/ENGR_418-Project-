@@ -134,7 +134,7 @@ Our best setup, **Model V5 (Blender)**, reached a validation $R^2$ of **`0.8751`
 ## Potential Implementations & Future Work
 
 ### Related Work & Why Transparency Matters
-Most existing automated valuation models (AVMs) on major real estate websites act as black boxes—they bundle neighborhood trends, listing history, and hidden proprietary adjustments together, often weighing features a buyer or seller might not actually care about. In contrast, our pipeline keeps every preprocessing step, feature weight, and model assumption completely transparent while still capturing the complex, non-linear relationships in housing data through our Random Forest and linear blend.
+Most existing automated valuation models (AVMs) on major real estate websites act as black boxes. They bundle neighborhood trends, listing history, and hidden proprietary adjustments together, often weighing features a buyer or seller might not actually care about. In contrast, our pipeline keeps every preprocessing step, feature weight, and model assumption completely transparent while still capturing the complex, non-linear relationships in housing data through our Random Forest and linear blend.
 
 ### Future Improvements: Fixed Baseline + Custom User Weights
 A practical next step for this project would be turning the model into an interactive pricing tool with a two-tier weighting system:
