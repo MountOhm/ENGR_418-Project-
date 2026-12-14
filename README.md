@@ -90,12 +90,6 @@ flowchart TD
     class V5,J ensemble;
 ```
 
-## ▶️ Running Instructions
-- **Step 0 (Optional):** Downloading the Dataset 
-- **Step 1:** Download the Google Colab Model File
-- **Step 2:** Run all the required steps
-- **Step 3:** Play around with the interactive price predictor
-
 ## 📝 Summary of Results and Reflection
 
 | Version | Type | Features | Train $R^2$ | Val $R^2$ | Train RMSE | Val RMSE | Key Takeaway |
