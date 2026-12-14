@@ -5,6 +5,19 @@ An end-to-end machine learning pipeline for residential property valuation, mode
 [![Machine Learning Hosuing Price Prediction Model Video ](https://youtube.com)]([https://www.youtube.com/watch?v=VIDEO_ID](https://youtu.be/iv_vQ6FVdHg))
 
 ---
+## Dataset Overview: Ames Housing
+The **Ames Housing dataset** (compiled by Dean De Cock) contains 2,930 residential home sales in Ames, Iowa from 2006 to 2010 across roughly 80 features describing property size, quality, condition, and location. It is a staple machine learning benchmark because it mixes numerical and categorical variables, has plenty of real-world quirks (like missing values that indicate the absence of a feature rather than bad data), and still reflects core pricing relationships even though raw dollar values reflect a past market.
+
+## How to Run
+1. **Get the files:** Make sure you have the notebook **`ENGR_418_Project`** (e.g., `ENGR_418_Project.ipynb`) and the dataset **`AmesHousing.csv`**.
+2. **Open in Google Colab:**
+   - Upload `ENGR_418_Project` to [Google Colab](https://colab.research.google.com/) (or open it directly from Google Drive).
+3. **Load `AmesHousing.csv`:**
+   - If your notebook uses Google Drive, place `AmesHousing.csv` in the expected Drive folder and run the Drive mount/path cell.
+   - Otherwise, click the **Files** icon (folder) on the left sidebar in Colab, upload `AmesHousing.csv` into the session working directory, and make sure the file path in the data-loading cell points to `AmesHousing.csv`.
+4. **Run the notebook:** Execute the cells from top to bottom (**Runtime > Run all**) to reproduce the data exploration, preprocessing pipelines, model training, and evaluation results.
+
+---
 
 ## 👥 Team Members & Responsibilities
 - **Denis Rotaru - Team Lead**: End-to-end Python pipeline development, data cleaning, feature engineering, model training architecture, maintenance of the GitHub repository, and using technical background to guide project deliverables. 
